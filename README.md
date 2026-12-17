@@ -104,10 +104,10 @@ Notes:
 ## Installation
 
 ```shell
-dotnet add package Pure.Authorization.OpenFGA.Model
+dotnet add package Pure.Authorization.OpenFGA.Model --prerelease
 ```
 
-The package has not been published yet; this command will work after the first release.
+The package is published on [NuGet](https://www.nuget.org/packages/Pure.Authorization.OpenFGA.Model) as a preview release, so `--prerelease` is required.
 
 ## Usage
 
