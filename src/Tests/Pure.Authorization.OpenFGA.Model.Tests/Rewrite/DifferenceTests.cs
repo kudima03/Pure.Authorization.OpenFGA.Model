@@ -33,6 +33,24 @@ public sealed record DifferenceTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Difference(new Direct(), new Direct()).Equals(
+                new Difference(new Direct(), new Direct())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Difference(new Direct(), new Direct()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

@@ -144,6 +144,24 @@ public sealed record SubjectFormStringTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SubjectFormString(new TypeForm(new String("user"))).Equals(
+                new SubjectFormString(new TypeForm(new String("user")))
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new SubjectFormString(new TypeForm(new String("user"))).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

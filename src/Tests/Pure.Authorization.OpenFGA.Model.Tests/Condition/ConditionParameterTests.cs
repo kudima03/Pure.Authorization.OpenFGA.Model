@@ -31,6 +31,33 @@ public sealed record ConditionParameterTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ConditionParameter(
+                new RandomString(),
+                new ConditionParameterType(new RandomString())
+            ).Equals(
+                new ConditionParameter(
+                    new RandomString(),
+                    new ConditionParameterType(new RandomString())
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ConditionParameter(
+                new RandomString(),
+                new ConditionParameterType(new RandomString())
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

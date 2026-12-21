@@ -41,6 +41,11 @@ public sealed record TupleString : IString
         return Text.GetEnumerator();
     }
 
+    public bool Equals(TupleString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

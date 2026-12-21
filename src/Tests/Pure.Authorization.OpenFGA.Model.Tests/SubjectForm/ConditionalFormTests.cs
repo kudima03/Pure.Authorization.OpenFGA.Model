@@ -31,6 +31,30 @@ public sealed record ConditionalFormTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ConditionalForm(
+                new TypeForm(new RandomString()),
+                new RandomString()
+            ).Equals(
+                new ConditionalForm(new TypeForm(new RandomString()), new RandomString())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ConditionalForm(
+                new TypeForm(new RandomString()),
+                new RandomString()
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

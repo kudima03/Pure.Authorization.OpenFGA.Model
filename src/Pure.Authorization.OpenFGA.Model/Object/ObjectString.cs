@@ -28,6 +28,11 @@ public sealed record ObjectString : IString
         return Text.GetEnumerator();
     }
 
+    public bool Equals(ObjectString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

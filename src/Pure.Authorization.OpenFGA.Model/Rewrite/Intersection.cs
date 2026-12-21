@@ -14,6 +14,11 @@ public sealed record Intersection : IIntersection
 
     public IEnumerable<IRewrite> Children { get; }
 
+    public bool Equals(Intersection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

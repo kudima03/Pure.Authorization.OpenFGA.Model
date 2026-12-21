@@ -23,6 +23,11 @@ public sealed record Tuple : ITuple
 
     public IObject Object { get; }
 
+    public bool Equals(Tuple? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

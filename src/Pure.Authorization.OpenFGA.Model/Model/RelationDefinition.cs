@@ -19,6 +19,11 @@ public sealed record RelationDefinition : IRelationDefinition
 
     public IRewrite Rewrite { get; }
 
+    public bool Equals(RelationDefinition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

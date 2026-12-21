@@ -15,6 +15,11 @@ public sealed record TypedWildcard : ITypedWildcard
 
     public IString Type { get; }
 
+    public bool Equals(TypedWildcard? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

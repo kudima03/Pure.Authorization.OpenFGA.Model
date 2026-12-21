@@ -68,6 +68,11 @@ public sealed record SubjectFormString : IString
         return Text.GetEnumerator();
     }
 
+    public bool Equals(SubjectFormString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

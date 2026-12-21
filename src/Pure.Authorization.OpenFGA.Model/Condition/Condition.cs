@@ -26,6 +26,11 @@ public sealed record Condition : ICondition
 
     public IEnumerable<IConditionParameter> Parameters { get; }
 
+    public bool Equals(Condition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

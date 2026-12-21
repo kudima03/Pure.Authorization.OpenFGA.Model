@@ -77,6 +77,26 @@ public sealed record ObjectStringTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ObjectString(new _Object(new String("document"), new String("1"))).Equals(
+                new ObjectString(new _Object(new String("document"), new String("1")))
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new ObjectString(new _Object(new String("document"), new String("1"))).Equals(
+                new object()
+            )
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

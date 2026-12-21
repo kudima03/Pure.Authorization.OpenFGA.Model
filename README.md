@@ -83,7 +83,7 @@ Notes:
 
 - **Immutable**: all properties are get-only; values are set once in the constructor and never changed.
 - **Composable**: records depend only on abstractions, so any implementation can be substituted.
-- **No implicit text or hashing**: `GetHashCode()` and `ToString()` throw `NotSupportedException`, as in the rest of the Pure ecosystem. Use the text forms to get OpenFGA strings.
+- **No implicit equality, text or hashing**: `Equals`, `GetHashCode()` and `ToString()` throw `NotSupportedException`, as in the rest of the Pure ecosystem. Use the text forms to get OpenFGA strings.
 - **AOT-compatible**: sealed records with no reflection-based code paths; the package is fully compatible with Native AOT.
 
 ## Dependencies

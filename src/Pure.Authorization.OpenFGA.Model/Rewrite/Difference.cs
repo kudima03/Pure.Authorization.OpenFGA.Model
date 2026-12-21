@@ -17,6 +17,11 @@ public sealed record Difference : IDifference
 
     public IRewrite Subtract { get; }
 
+    public bool Equals(Difference? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

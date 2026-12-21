@@ -15,6 +15,11 @@ public sealed record ComputedRelation : IComputedRelation
 
     public IString Relation { get; }
 
+    public bool Equals(ComputedRelation? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

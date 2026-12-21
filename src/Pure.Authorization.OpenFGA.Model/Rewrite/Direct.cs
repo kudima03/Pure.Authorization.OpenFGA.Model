@@ -16,6 +16,11 @@ public sealed record Direct : IDirect
 
     public IEnumerable<ISubjectForm> Forms { get; }
 
+    public bool Equals(Direct? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -18,6 +18,11 @@ public sealed record Object : IObject
 
     public IString Id { get; }
 
+    public bool Equals(Object? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

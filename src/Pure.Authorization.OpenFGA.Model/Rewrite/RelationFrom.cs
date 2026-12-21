@@ -19,6 +19,11 @@ public sealed record RelationFrom : IRelationFrom
 
     public IString Tupleset { get; }
 
+    public bool Equals(RelationFrom? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
