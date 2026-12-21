@@ -18,6 +18,11 @@ public sealed record TypeDefinition : ITypeDefinition
 
     public IEnumerable<IRelationDefinition> Relations { get; }
 
+    public bool Equals(TypeDefinition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

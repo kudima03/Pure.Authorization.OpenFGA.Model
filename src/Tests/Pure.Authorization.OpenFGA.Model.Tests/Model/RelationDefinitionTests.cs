@@ -36,6 +36,33 @@ public sealed record RelationDefinitionTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RelationDefinition(
+                new RandomString(),
+                new ComputedRelation(new RandomString())
+            ).Equals(
+                new RelationDefinition(
+                    new RandomString(),
+                    new ComputedRelation(new RandomString())
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RelationDefinition(
+                new RandomString(),
+                new ComputedRelation(new RandomString())
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

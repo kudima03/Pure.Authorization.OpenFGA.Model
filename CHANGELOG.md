@@ -6,6 +6,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `Equals` now throws `NotSupportedException` on every type,
+  as `GetHashCode` and `ToString` already did, including comparisons with
+  `null` or with another type. This also affects `==` and `!=` between two
+  different instances of the same concrete type, `x == null` on a non-null
+  variable of a concrete type (use `x is null`), and APIs that call
+  `Equals` internally, such as `List<T>.Contains`.
+- Update `Pure.Primitives` to `4.1.0` and
+  `Pure.Primitives.String.Operations` to `2.0.0`.
+
 ## [0.1.0-preview.0.2.0] — 2026-11-11
 
 ### Added

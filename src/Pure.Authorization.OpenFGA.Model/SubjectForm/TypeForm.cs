@@ -15,6 +15,11 @@ public sealed record TypeForm : ITypeForm
 
     public IString Type { get; }
 
+    public bool Equals(TypeForm? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

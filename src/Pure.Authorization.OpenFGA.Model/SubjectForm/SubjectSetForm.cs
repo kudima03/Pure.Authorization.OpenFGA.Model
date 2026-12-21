@@ -19,6 +19,11 @@ public sealed record SubjectSetForm : ISubjectSetForm
 
     public IString Relation { get; }
 
+    public bool Equals(SubjectSetForm? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

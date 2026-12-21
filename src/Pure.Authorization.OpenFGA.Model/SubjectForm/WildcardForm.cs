@@ -15,6 +15,11 @@ public sealed record WildcardForm : IWildcardForm
 
     public IString Type { get; }
 
+    public bool Equals(WildcardForm? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

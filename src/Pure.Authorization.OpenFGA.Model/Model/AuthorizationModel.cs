@@ -27,6 +27,11 @@ public sealed record AuthorizationModel : IAuthorizationModel
 
     public IEnumerable<ICondition> Conditions { get; }
 
+    public bool Equals(AuthorizationModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

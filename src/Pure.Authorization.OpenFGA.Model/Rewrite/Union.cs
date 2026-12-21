@@ -14,6 +14,11 @@ public sealed record Union : IUnion
 
     public IEnumerable<IRewrite> Children { get; }
 
+    public bool Equals(Union? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

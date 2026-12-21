@@ -54,6 +54,36 @@ public sealed record TupleTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Tuple(
+                new TypedWildcard(new RandomString()),
+                new RandomString(),
+                new _Object(new RandomString(), new RandomString())
+            ).Equals(
+                new _Tuple(
+                    new TypedWildcard(new RandomString()),
+                    new RandomString(),
+                    new _Object(new RandomString(), new RandomString())
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new _Tuple(
+                new TypedWildcard(new RandomString()),
+                new RandomString(),
+                new _Object(new RandomString(), new RandomString())
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

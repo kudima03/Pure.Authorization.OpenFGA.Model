@@ -19,6 +19,11 @@ public sealed record RelationshipCondition : IRelationshipCondition
 
     public JsonNode Context { get; }
 
+    public bool Equals(RelationshipCondition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -136,6 +136,42 @@ public sealed record TupleStringTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TupleString(
+                new _Tuple(
+                    new TypedWildcard(new String("user")),
+                    new String("viewer"),
+                    new _Object(new String("document"), new String("1"))
+                )
+            ).Equals(
+                new TupleString(
+                    new _Tuple(
+                        new TypedWildcard(new String("user")),
+                        new String("viewer"),
+                        new _Object(new String("document"), new String("1"))
+                    )
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TupleString(
+                new _Tuple(
+                    new TypedWildcard(new String("user")),
+                    new String("viewer"),
+                    new _Object(new String("document"), new String("1"))
+                )
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

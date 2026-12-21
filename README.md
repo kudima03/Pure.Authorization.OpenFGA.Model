@@ -83,14 +83,14 @@ Notes:
 
 - **Immutable**: all properties are get-only; values are set once in the constructor and never changed.
 - **Composable**: records depend only on abstractions, so any implementation can be substituted.
-- **No implicit text or hashing**: `GetHashCode()` and `ToString()` throw `NotSupportedException`, as in the rest of the Pure ecosystem. Use the text forms to get OpenFGA strings.
+- **No implicit equality, text or hashing**: `Equals`, `GetHashCode()` and `ToString()` throw `NotSupportedException`, as in the rest of the Pure ecosystem. Use the text forms to get OpenFGA strings.
 - **AOT-compatible**: sealed records with no reflection-based code paths; the package is fully compatible with Native AOT.
 
 ## Dependencies
 
 - [`Pure.Authorization.OpenFGA.Model.Abstractions`](https://github.com/kudima03/Pure.Authorization.OpenFGA.Model.Abstractions/tree/0.1.0-preview.0.2.0) `0.1.0-preview.0.2.0`: the interfaces this package implements
-- [`Pure.Primitives`](https://github.com/kudima03/Pure.Primitives/tree/3.8.0) `3.8.0`: the separator strings (`ColonString`, `HashString`, `AtString`, `AsteriskString`) and `String` used by the text forms
-- [`Pure.Primitives.String.Operations`](https://github.com/kudima03/Pure.Primitives.String.Operations/tree/1.8.0) `1.8.0`: `ConcatenatedString`, `ColonJoinedString` and `WhitespaceJoinedString`, which compose the text forms
+- [`Pure.Primitives`](https://github.com/kudima03/Pure.Primitives/tree/4.1.0) `4.1.0`: the separator strings (`ColonString`, `HashString`, `AtString`, `AsteriskString`) and `String` used by the text forms
+- [`Pure.Primitives.String.Operations`](https://github.com/kudima03/Pure.Primitives.String.Operations/tree/2.0.0) `2.0.0`: `ConcatenatedString`, `ColonJoinedString` and `WhitespaceJoinedString`, which compose the text forms
 - [`Pure.Primitives.Abstractions`](https://github.com/kudima03/Pure.Primitives.Abstractions): base primitive interfaces, through the packages above; `IString` is used for all string-valued properties
 
 ## Target Frameworks

@@ -18,6 +18,11 @@ public sealed record ConditionParameter : IConditionParameter
 
     public IConditionParameterType Type { get; }
 
+    public bool Equals(ConditionParameter? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

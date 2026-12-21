@@ -19,6 +19,11 @@ public sealed record ConditionalForm : IConditionalForm
 
     public IString Condition { get; }
 
+    public bool Equals(ConditionalForm? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

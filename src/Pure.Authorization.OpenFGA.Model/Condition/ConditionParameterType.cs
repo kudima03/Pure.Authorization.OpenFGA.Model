@@ -21,6 +21,11 @@ public sealed record ConditionParameterType : IConditionParameterType
 
     public IEnumerable<IConditionParameterType> GenericTypes { get; }
 
+    public bool Equals(ConditionParameterType? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

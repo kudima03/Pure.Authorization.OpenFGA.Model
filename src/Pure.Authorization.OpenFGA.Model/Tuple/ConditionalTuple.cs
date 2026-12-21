@@ -28,6 +28,11 @@ public sealed record ConditionalTuple : IConditionalTuple
 
     public IRelationshipCondition Condition { get; }
 
+    public bool Equals(ConditionalTuple? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
